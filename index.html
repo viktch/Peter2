@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inventory Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Mr. Peter Inventory Tracker</h1>
+
+  <div style="text-align: center; margin: 10px;">
+    
+  </div>
+
+  
+  </div>
+  
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search items..." oninput="filterItems()" />
+    <a href="report.html"><button>📊 View Sales Report</button></a>
+    <button onclick="exportSalesCSV()">💾Export Sales</button>
+
+  </div>
+
+  <form id="addItemForm" onsubmit="addNewItem(event)">
+    <input type="text" id="newItemName" placeholder="Item name" required />
+    <input type="number" id="newItemStock" placeholder="Stock" min="1" required />
+    <input type="text" id="newItemPrice" placeholder="Selling Price (₦)" required />
+    <input type="text" id="newItemCost" placeholder="Cost Price (₦)" required />
+    <input type="text" id="newItemCategory" placeholder="Category" />
+    <input type="file" id="newItemImage" accept="image/*" />
+    <button type="submit">➕ Add Item</button>
+  </form>
+
+  <div id="inventory-list"></div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h3>Edit Item</h3>
+      <input type="text" id="editName" placeholder="Item name" />
+      <input type="text" id="editPrice" placeholder="Selling Price (₦)" />
+      <input type="text" id="editCost" placeholder="Cost Price (₦)" />
+      <input type="text" id="editCategory" placeholder="Category" />
+      <input type="file" id="editImage" accept="image/*" />
+      <img id="editPreview" style="width:100px; margin:10px 0;" />
+      <button onclick="saveEdit()">💾 Save</button>
+      <button onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
